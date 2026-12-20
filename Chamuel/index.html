@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMUEL | GREEN UNIVERSE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;900&display=swap');
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+background:#06110b;
+color:#effff2;
+font-family:Inter,sans-serif;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+z-index:-1;
+pointer-events:none;
+opacity:.35;
+}
+
+header{
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #48ff8940;
+background:#06110beF;
+}
+
+.logo{
+font-family:Orbitron;
+font-size:19px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{color:#55ff8b}
+
+.status{
+font-size:10px;
+letter-spacing:2px;
+color:#69ff9c;
+}
+
+.container{
+max-width:1050px;
+margin:auto;
+padding:30px 22px;
+}
+
+.hero{
+min-height:470px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+padding:65px 5%;
+background:radial-gradient(circle at 80% 50%,#25bd5a30,transparent 38%);
+}
+
+.tag{
+font-size:11px;
+letter-spacing:4px;
+color:#67ff9b;
+}
+
+h1{
+font-family:Orbitron;
+font-size:clamp(45px,9vw,85px);
+line-height:1.1;
+margin:25px 0;
+}
+
+h1 span{
+color:#55ff8b;
+display:block;
+}
+
+.hero p{
+color:#a3bba9;
+line-height:1.9;
+max-width:470px;
+}
+
+.hero-icon{
+font-size:clamp(100px,20vw,190px);
+filter:drop-shadow(0 0 35px #39ff7770);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-20px) rotate(8deg)}
+}
+
+.section{
+padding:55px 5%;
+}
+
+.title{
+font-family:Orbitron;
+font-size:29px;
+margin-bottom:12px;
+}
+
+.subtitle{
+color:#91aa98;
+font-size:13px;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.panel{
+background:#0d1c12;
+border:1px solid #4bff8730;
+border-radius:17px;
+padding:25px;
+margin-bottom:20px;
+box-shadow:0 10px 35px #0003;
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.avatar{
+width:85px;
+height:85px;
+border-radius:20px;
+background:#163d25;
+border:1px solid #55ff8b;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:43px;
+}
+
+.profile h2{
+font-family:Orbitron;
+font-size:20px;
+margin-bottom:10px;
+}
+
+.profile p{
+color:#91aa98;
+font-size:12px;
+line-height:1.8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.card{
+background:linear-gradient(145deg,#112619,#0b1710);
+border:1px solid #4bff8730;
+border-radius:14px;
+padding:22px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#55ff8b;
+}
+
+.card .emoji{
+font-size:35px;
+margin-bottom:15px;
+}
+
+.card h3{
+font-family:Orbitron;
+font-size:13px;
+margin-bottom:10px;
+}
+
+.card p{
+color:#9bb5a2;
+font-size:12px;
+line-height:1.8;
+}
+
+button{
+background:#55ff8b;
+color:#05200d;
+border:0;
+border-radius:8px;
+padding:14px 22px;
+font-weight:900;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+background:#b0ffc8;
+transform:scale(1.04);
+box-shadow:0 0 20px #55ff8b55;
+}
+
+.random{
+text-align:center;
+background:linear-gradient(140deg,#123d22,#0a1b10);
+border:1px solid #55ff8b50;
+border-radius:18px;
+padding:35px 22px;
+}
+
+.random h2{
+font-family:Orbitron;
+font-size:24px;
+margin-bottom:15px;
+}
+
+#message{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#b5ffca;
+font-size:16px;
+line-height:1.8;
+padding:10px;
+}
+
+.game{
+text-align:center;
+}
+
+.game-number{
+font-family:Orbitron;
+font-size:55px;
+color:#65ff96;
+margin:20px;
+text-shadow:0 0 25px #55ff8b77;
+}
+
+.game input{
+width:100%;
+max-width:250px;
+padding:14px;
+background:#06110b;
+border:1px solid #55ff8b;
+border-radius:8px;
+color:white;
+text-align:center;
+font-size:16px;
+outline:none;
+margin-bottom:15px;
+}
+
+#gameResult{
+min-height:55px;
+margin-top:18px;
+color:#aaffc0;
+font-size:13px;
+line-height:1.8;
+}
+
+.special{
+text-align:center;
+padding:40px 25px;
+border:1px solid #55ff8b70;
+border-radius:18px;
+background:radial-gradient(circle,#174a29,#0a1b10);
+}
+
+.special h2{
+font-family:Orbitron;
+font-size:clamp(22px,5vw,34px);
+margin-bottom:18px;
+}
+
+.special p{
+color:#b5d9bf;
+font-size:14px;
+line-height:1.9;
+}
+
+#secret{
+display:none;
+margin-top:30px;
+padding:25px;
+background:#55ff8b12;
+border-radius:12px;
+border:1px solid #55ff8b;
+line-height:2;
+}
+
+footer{
+text-align:center;
+padding:35px 15px;
+border-top:1px solid #55ff8b20;
+color:#668d72;
+font-size:10px;
+letter-spacing:2px;
+}
+
+@media(max-width:650px){
+.hero{
+flex-direction:column;
+text-align:center;
+padding:50px 2%;
+}
+.hero p{margin:auto}
+.grid{grid-template-columns:1fr}
+.profile{flex-direction:column;text-align:center}
+.section{padding:40px 2%}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<div class="logo">GREEN<span>UNIVERSE.</span></div>
+<div class="status">● ONLINE</div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+<div>
+<div class="tag">UN LUGAR ESPECIAL PARA UNA PERSONA ESPECIAL</div>
+
+<h1>
+HEY, SAMUEL.
+<span>BIENVENIDO.</span>
+</h1>
+
+<p>
+Este pequeño universo tiene algo diferente:
+no está hecho para cualquiera.
+Está aquí para alguien que merece
+un espacio propio. 💚
+</p>
+</div>
+
+<div class="hero-icon">🌿</div>
+</section>
+
+<section class="section">
+<h2 class="title">YOUR PROFILE</h2>
+<p class="subtitle">Una pequeña ficha de un personaje bastante interesante.</p>
+
+<div class="panel">
+<div class="profile">
+<div class="avatar">😎</div>
+<div>
+<h2>SAMUEL</h2>
+<p>
+PERSONALIDAD: ÚNICA EN SU ESPECIE<br>
+ENERGÍA: IMPREDECIBLE<br>
+ESTADO: PERSONAJE PRINCIPAL<br>
+NIVEL: LEYENDA<br>
+
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="title">YOUR UNIVERSE</h2>
+<p class="subtitle">Un poquito de todo, porque una sola categoría no es suficiente.</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="emoji">🎮</div>
+<h3>GAMING MODE</h3>
+<p>Que nunca falten nuevas aventuras, partidas memorables y buenos momentos.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🌌</div>
+<h3>EXPLORE MODE</h3>
+<p>Siempre hay algo nuevo por descubrir. Que nunca pierdas la curiosidad.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🎧</div>
+<h3>CHILL MODE</h3>
+<p>Buenas canciones, momentos tranquilos y cero preocupaciones por un rato.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🚀</div>
+<h3>DREAM MODE</h3>
+<p>Que tus ideas más locas algún día se conviertan en grandes historias.</p>
+</div>
+
+<div class="card">
+<div class="emoji">😂</div>
+<h3>CHAOS MODE</h3>
+<p>Porque no todo tiene que ser serio. La vida también necesita unas buenas risas.</p>
+</div>
+
+<div class="card">
+<div class="emoji">🍀</div>
+<h3>LUCK MODE</h3>
+<p>Que la suerte te encuentre trabajando por todo aquello que deseas.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="random">
+
+<h2>🎁 RANDOM MESSAGE GENERATOR</h2>
+
+<p class="subtitle">
+Presiona el botón y descubre qué mensaje tiene el universo para ti.
+</p>
+
+<div id="message">
+Esperando una señal del universo...
+</div>
+
+<button onclick="randomMessage()">GENERAR MENSAJE ✨</button>
+
+</div>
+</section>
+
+<section class="section">
+<div class="panel game">
+
+<h2 class="title">🍀 LUCKY NUMBER</h2>
+
+<p class="subtitle">
+Un pequeño desafío: adivina el número secreto entre 1 y 10.
+</p>
+
+<div class="game-number">?</div>
+
+<input type="number" id="guess" min="1" max="10"
+placeholder="Tu número">
+
+<br>
+
+<button onclick="checkGuess()">PROBAR SUERTE</button>
+
+<div id="gameResult">
+El universo está esperando tu respuesta...
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="special">
+
+<h2>💚 A LITTLE SURPRISE</h2>
+
+<p>
+Llegaste hasta aquí, así que hay algo que quiero mostrarte.
+<br>
+Pero antes... debes desbloquearlo.
+</p>
+
+<br>
+
+<button onclick="unlock()">ABRIR MI REGALO 🎁</button>
+
+<div id="secret">
+
+<h2>✨ PARA CHAMUEL</h2>
+
+<p>
+A veces no hace falta una ocasión especial
+para recordarte que eres importante.
+<br><br>
+
+Por eso existe este pequeño espacio.
+No tiene grandes cosas ni pretende ser perfecto,
+pero está hecho con tiempo, creatividad
+y la intención de sacarte una sonrisa.
+<br><br>
+
+Espero que nunca pierdas esa forma de ser,
+que sigas descubriendo cosas nuevas,
+riendo por tonterías y construyendo
+momentos que algún día recordarás.
+<br><br>
+
+Que te vaya bonito en todo lo que te propongas.
+<br><br>
+
+<strong>YOU ARE ONE OF A KIND. 💚</strong>
+<br><br>
+
+WITH FRIENDSHIP.
+</p>
+
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>
+SAMUEL · GREEN UNIVERSE
+<br><br>
+MADE WITH CODE, CREATIVITY & FRIENDSHIP · 2026
+</footer>
+
+<script>
+
+// PARTICULAS VERDES
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+particles=Array.from({length:55},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*3+1,
+speed:Math.random()*.6+.2
+}));
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fillStyle="#55ff8b";
+ctx.fill();
+
+p.y-=p.speed;
+
+if(p.y<0){
+p.y=canvas.height;
+p.x=Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+// MENSAJES ALEATORIOS
+const messages=[
+"🌟 No subestimes todo lo que puedes lograr.",
+"🚀 Tu próxima gran aventura todavía no comienza.",
+"🍀 Hoy puede ser un buen día para intentar algo nuevo.",
+"🎮 Sigue jugando tu propia partida, no la de los demás.",
+"💚 Hay personas que hacen más interesantes los días. Sigue siendo una de ellas.",
+"🌌 Nunca dejes de explorar el mundo que te rodea.",
+"🔥 Tienes mucho más potencial del que imaginas.",
+"✨ Que nunca te falten motivos para sonreír."
+];
+
+let lastMessage=-1;
+
+function randomMessage(){
+
+let index;
+
+do{
+index=Math.floor(Math.random()*messages.length);
+}while(index===lastMessage);
+
+lastMessage=index;
+
+document.getElementById("message").textContent=
+messages[index];
+}
+
+// JUEGO
+let secretNumber=Math.floor(Math.random()*10)+1;
+let attempts=0;
+let won=false;
+
+function checkGuess(){
+
+if(won)return;
+
+let input=document.getElementById("guess");
+let value=input.value;
+let result=document.getElementById("gameResult");
+
+if(value===""||Number(value)<1||Number(value)>10){
+result.textContent="Introduce un número entre 1 y 10.";
+return;
+}
+
+attempts++;
+
+if(Number(value)===secretNumber){
+
+won=true;
+
+document.querySelector(".game-number").textContent="🎉";
+result.innerHTML=
+"🍀 ¡LO LOGRASTE!<br>Has encontrado el número secreto.";
+
+document.querySelector(".game button").textContent=
+"¡DESAFÍO COMPLETADO!";
+
+}else{
+
+result.textContent=
+Number(value)<secretNumber
+?"El número secreto es MAYOR. ¡Inténtalo otra vez!"
+:"El número secreto es MENOR. ¡Inténtalo otra vez!";
+
+if(attempts>=3){
+result.innerHTML+="<br>💡 Pista: está entre 1 y 10.";
+}
+
+}
+
+input.value="";
+}
+
+// REGALO FINAL
+function unlock(){
+
+document.getElementById("secret").style.display="block";
+
+document.querySelector(".special button").textContent=
+"REGALO DESBLOQUEADO ✓";
+
+document.getElementById("secret").scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+</script>
+
+</body>
+</html>
+

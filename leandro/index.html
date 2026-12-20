@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HACKER.exe | SYSTEM ACCESS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#030806;
+color:#00ff91;
+font-family:'Share Tech Mono',monospace;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+z-index:-1;
+opacity:.22;
+pointer-events:none;
+}
+
+header{
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #00ff9140;
+background:#030806dd;
+}
+
+.logo{
+font-family:Orbitron;
+font-weight:900;
+font-size:21px;
+letter-spacing:3px;
+}
+
+.logo span{color:#fff}
+
+.status{
+font-size:11px;
+letter-spacing:2px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:65px 22px;
+}
+
+.hero{
+text-align:center;
+padding:40px 10px 65px;
+}
+
+.tag{
+font-size:12px;
+letter-spacing:5px;
+color:#8bffbd;
+}
+
+h1{
+font-family:Orbitron;
+font-size:clamp(38px,9vw,80px);
+margin:25px 0;
+text-shadow:0 0 25px #00ff9177;
+}
+
+h1 span{color:#fff}
+
+.hero p{
+color:#92b8a4;
+line-height:1.8;
+}
+
+.line{
+width:100%;
+height:1px;
+background:#00ff9144;
+margin:35px 0;
+}
+
+.panel{
+background:#06120d;
+border:1px solid #00ff9155;
+border-radius:10px;
+padding:25px;
+box-shadow:0 0 30px #00ff9110;
+margin-bottom:25px;
+}
+
+.panel-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:22px;
+font-size:12px;
+letter-spacing:2px;
+}
+
+.green{color:#00ff91}
+.white{color:#fff}
+
+.profile{
+display:grid;
+grid-template-columns:100px 1fr;
+gap:22px;
+align-items:center;
+}
+
+.avatar{
+width:90px;
+height:90px;
+border:1px solid #00ff91;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:45px;
+background:#00ff9110;
+}
+
+.profile h2{
+font-family:Orbitron;
+font-size:19px;
+margin-bottom:10px;
+}
+
+.profile p{
+color:#91b39f;
+font-size:12px;
+line-height:1.9;
+}
+
+.terminal{
+background:#010503;
+border:1px solid #00ff9140;
+border-radius:8px;
+overflow:hidden;
+}
+
+.terminal-top{
+padding:13px;
+background:#0c1d13;
+font-size:11px;
+}
+
+.terminal-content{
+padding:20px;
+min-height:180px;
+color:#b3ffce;
+font-size:13px;
+line-height:2;
+}
+
+.input-row{
+display:flex;
+gap:10px;
+padding:15px;
+border-top:1px solid #00ff9133;
+}
+
+.input-row span{padding:10px 0}
+
+input{
+background:transparent;
+border:none;
+outline:none;
+color:#00ff91;
+font-family:inherit;
+font-size:14px;
+width:100%;
+}
+
+button{
+background:#00ff91;
+color:#001b0c;
+border:none;
+padding:12px 20px;
+font-family:inherit;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+background:#fff;
+box-shadow:0 0 20px #00ff91;
+}
+
+.command-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+
+.command-buttons button{
+background:#0c2116;
+color:#00ff91;
+border:1px solid #00ff9155;
+}
+
+.command-buttons button:hover{
+background:#00ff91;
+color:#001b0c;
+}
+
+.challenge{
+text-align:center;
+}
+
+.code{
+font-family:Orbitron;
+font-size:42px;
+letter-spacing:10px;
+margin:25px 0;
+color:#fff;
+text-shadow:0 0 20px #00ff91;
+}
+
+.challenge input{
+border:1px solid #00ff91;
+padding:15px;
+text-align:center;
+margin-bottom:15px;
+}
+
+#gameResult{
+min-height:45px;
+margin-top:20px;
+font-size:13px;
+line-height:1.7;
+}
+
+.progress{
+height:7px;
+background:#10251a;
+border-radius:10px;
+overflow:hidden;
+margin-top:18px;
+}
+
+.progress div{
+height:100%;
+width:0%;
+background:#00ff91;
+transition:1s;
+}
+
+.secret{
+display:none;
+text-align:center;
+padding:30px 15px;
+border:1px solid #00ff91;
+background:#00ff9110;
+margin-top:20px;
+}
+
+.secret h2{
+font-family:Orbitron;
+margin-bottom:20px;
+}
+
+.secret p{
+line-height:1.9;
+color:#baffd1;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#527e65;
+font-size:10px;
+letter-spacing:3px;
+}
+
+@media(max-width:550px){
+header{padding:18px 5%}
+.status{font-size:9px}
+.profile{grid-template-columns:1fr;text-align:center}
+.avatar{margin:auto}
+.panel{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+<div class="logo">HACKER<span>.exe</span></div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+<div class="tag">WELCOME TO THE DIGITAL WORLD</div>
+
+<h1>ACCESS <span>GRANTED.</span></h1>
+
+<p>
+No todos entienden el lenguaje de las máquinas.<br>
+Algunos nacieron para crear su propio universo digital.
+</p>
+</section>
+
+<div class="line"></div>
+
+<section class="panel">
+
+<div class="panel-title">
+<span>USER PROFILE</span>
+<span class="green">[ VERIFIED ]</span>
+</div>
+
+<div class="profile">
+<div class="avatar">👨‍💻</div>
+
+<div>
+<h2>UNKNOWN DEVELOPER</h2>
+<p>
+ROLE: FUTURE PROGRAMMER<br>
+STATUS: LEARNING / CREATING<br>
+SKILL: INFINITE CURIOSITY<br>
+ACCESS: LEVEL LEGEND
+</p>
+</div>
+</div>
+
+</section>
+
+<section class="panel">
+
+<div class="panel-title">
+<span>TERMINAL INTERACTIVE</span>
+<span class="green">LIVE</span>
+</div>
+
+<div class="terminal">
+
+<div class="terminal-top">
+● ● ● &nbsp; TERMINAL_01
+</div>
+
+<div class="terminal-content" id="terminalOutput">
+> Initializing system...<br>
+> Loading creativity modules...<br>
+> Friendship detected.<br>
+> Welcome, developer.
+</div>
+
+<div class="input-row">
+<span>root@legend:~$</span>
+<input id="command" placeholder="Escribe help..." 
+onkeydown="if(event.key==='Enter')runCommand()">
+<button onclick="runCommand()">RUN</button>
+</div>
+
+</div>
+
+<div class="command-buttons">
+<button onclick="quick('help')">HELP</button>
+<button onclick="quick('about')">ABOUT</button>
+<button onclick="quick('skills')">SKILLS</button>
+<button onclick="quick('secret')">SECRET</button>
+<button onclick="quick('clear')">CLEAR</button>
+</div>
+
+</section>
+
+<section class="panel challenge">
+
+<div class="panel-title">
+<span>ENCRYPTION CHALLENGE</span>
+<span class="green">LEVEL 01</span>
+</div>
+
+<h2>DESCIFRA EL CÓDIGO</h2>
+
+<p style="color:#91b39f;margin-top:12px">
+Encuentra el número secreto para desbloquear el siguiente nivel.
+</p>
+
+<div class="code" id="code">???</div>
+
+<input id="answer" type="number" placeholder="Introduce el código">
+
+<br>
+
+<button onclick="checkCode()">DECRYPT 🔓</button>
+
+<div class="progress"><div id="progress"></div></div>
+
+<div id="gameResult">Esperando autorización...</div>
+
+</section>
+
+<section class="panel">
+<div class="panel-title">
+<span>DAILY REMINDER</span>
+<span class="green">SYSTEM MESSAGE</span>
+</div>
+
+<p style="color:#baffd1;line-height:2">
+> No necesitas saberlo todo para empezar.<br>
+> Cada error es una oportunidad de aprender.<br>
+> Cada proyecto es una nueva posibilidad.<br>
+> Y cada línea de código puede crear algo increíble.
+</p>
+</section>
+
+<div class="secret" id="secret">
+<h2>🎉 ACCESS UNLOCKED</h2>
+
+<p>
+¡LO LOGRASTE, DESARROLLADOR!
+<br><br>
+Detrás de esta pantalla hay algo más que código:
+un pequeño regalo hecho para recordarte
+que nunca dejes de aprender, crear y perseguir
+eso que te apasiona.
+<br><br>
+Sigue construyendo cosas increíbles.
+<br><br>
+<STRONG>YOU ARE THE NEXT LEVEL. 💚</STRONG>
+</p>
+</div>
+
+</div>
+
+<footer>
+HACKER.exe · CREATED WITH CODE & FRIENDSHIP · 2026
+</footer>
+
+<script>
+
+// MATRIX EFFECT
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let chars="01アイウエオカキクケコ";
+let fontSize=14;
+let drops=Array(Math.ceil(canvas.width/fontSize)).fill(1);
+
+function draw(){
+ctx.fillStyle="rgba(3,8,6,0.08)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff91";
+ctx.font=fontSize+"px monospace";
+
+drops.forEach((y,i)=>{
+let char=chars[Math.floor(Math.random()*chars.length)];
+ctx.fillText(char,i*fontSize,y*fontSize);
+
+if(y*fontSize>canvas.height&&Math.random()>.975)
+drops[i]=0;
+
+drops[i]++;
+});
+}
+setInterval(draw,45);
+
+// TERMINAL
+const output=document.getElementById("terminalOutput");
+
+function quick(command){
+document.getElementById("command").value=command;
+runCommand();
+}
+
+function runCommand(){
+
+let input=document.getElementById("command");
+let cmd=input.value.trim().toLowerCase();
+
+if(!cmd)return;
+
+let response="> Comando no reconocido. Escribe help.";
+
+const commands={
+help:"> COMANDOS DISPONIBLES:<br>about / skills / secret / clear",
+about:"> Eres un desarrollador en construcción.<br>> Tu imaginación es tu mejor herramienta.",
+skills:"> CREATIVITY: 100%<br>> LOGIC: UNLIMITED<br>> CURIOSITY: MAXIMUM",
+secret:"> SYSTEM MESSAGE: eres increíble.<br>> Nunca dejes de programar. 💚",
+clear:""
+};
+
+if(commands[cmd]!==undefined){
+response=commands[cmd];
+}
+
+if(cmd==="clear"){
+output.innerHTML="> Terminal limpia. Sistema listo.";
+}else{
+output.innerHTML+=`<br><br>root@legend:~$ ${cmd}<br>${response}`;
+}
+
+output.scrollTop=output.scrollHeight;
+input.value="";
+}
+
+// CHALLENGE
+let secretNumber=Math.floor(Math.random()*9)+1;
+let attempts=0;
+let unlocked=false;
+
+document.getElementById("code").textContent="0X??";
+
+function checkCode(){
+
+if(unlocked)return;
+
+let value=document.getElementById("answer").value;
+let result=document.getElementById("gameResult");
+
+if(value===""){
+result.textContent="> Introduce un número primero.";
+return;
+}
+
+attempts++;
+
+if(Number(value)===secretNumber){
+
+unlocked=true;
+
+document.getElementById("code").textContent="0X0"+secretNumber;
+document.getElementById("progress").style.width="100%";
+
+result.innerHTML="> ACCESS GRANTED ✓<br>> Congratulations, developer!";
+
+document.getElementById("secret").style.display="block";
+
+}else{
+
+document.getElementById("progress").style.width=
+Math.min(attempts*20,90)+"%";
+
+result.textContent=
+Number(value)<secretNumber
+?"> El código es MAYOR. Inténtalo otra vez."
+:"> El código es MENOR. Inténtalo otra vez.";
+
+if(attempts>=5){
+result.innerHTML+="<br>> Pista: el código está entre 1 y 9.";
+}
+
+}
+
+}
+</script>
+
+</body>
+</html>
