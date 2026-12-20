@@ -4,672 +4,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEANDRO.exe | SYSTEM ACCESS</title>
+<title>MATEUS | BASKET LEGEND</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;900&family=Inter:wght@400;700;900&display=swap');
 
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
 
 body{
-background:#030806;
-color:#00ff91;
-font-family:'Share Tech Mono',monospace;
-overflow-x:hidden;
-}
-
-canvas{
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-z-index:-1;
-opacity:.2;
-pointer-events:none;
+background:#090b0f;
+color:white;
+font-family:Inter,sans-serif;
 }
 
 header{
-padding:22px 7%;
+padding:22px 8%;
 display:flex;
 justify-content:space-between;
 align-items:center;
-border-bottom:1px solid #00ff9140;
-background:#030806eF;
+border-bottom:1px solid #ffffff18;
 }
 
 .logo{
-font-family:Orbitron;
+font-family:'Barlow Condensed';
+font-size:27px;
 font-weight:900;
-font-size:21px;
-letter-spacing:3px;
-}
-
-.logo span{color:white}
-
-.status{
-font-size:11px;
 letter-spacing:2px;
 }
 
-.container{
-max-width:1000px;
-margin:auto;
-padding:50px 22px;
-}
+.logo span{color:#ff792b}
+.status{font-size:10px;color:#ff9b60;letter-spacing:2px}
 
 .hero{
-text-align:center;
-padding:50px 10px 70px;
+min-height:470px;
+padding:70px 9%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+background:radial-gradient(circle at 80% 45%,#e45d293d,transparent 35%),linear-gradient(120deg,#171923,#090b0f);
 }
 
-.tag{
-font-size:12px;
-letter-spacing:5px;
-color:#8bffbd;
-}
+.tag{color:#ff873d;letter-spacing:4px;font-size:12px;font-weight:bold}
 
 h1{
-font-family:Orbitron;
-font-size:clamp(38px,9vw,80px);
-margin:25px 0;
-text-shadow:0 0 25px #00ff9177;
+font-family:'Barlow Condensed';
+font-size:clamp(65px,11vw,110px);
+line-height:.88;
+margin:20px 0;
 }
 
-h1 span{color:white}
+h1 span{display:block;color:#ff792b}
 
 .hero p{
-color:#92b8a4;
-line-height:1.9;
+color:#adb2bc;
+line-height:1.8;
+max-width:450px;
 }
 
-.line{
-height:1px;
-background:#00ff9144;
-margin:30px 0;
+.hero-ball{
+font-size:clamp(120px,22vw,210px);
+animation:float 3s infinite ease-in-out;
 }
 
-.panel{
-background:#06120d;
-border:1px solid #00ff9155;
-border-radius:10px;
-padding:25px;
-box-shadow:0 0 30px #00ff9110;
-margin-bottom:25px;
+@keyframes float{
+50%{transform:translateY(-18px) rotate(12deg)}
 }
 
-.panel-title{
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin-bottom:22px;
-font-size:12px;
-letter-spacing:2px;
-}
+.section{padding:60px 8%}
 
-.green{color:#00ff91}
-
-.profile{
-display:grid;
-grid-template-columns:100px 1fr;
-gap:22px;
-align-items:center;
-}
-
-.avatar{
-width:90px;
-height:90px;
-border:1px solid #00ff91;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:45px;
-background:#00ff9110;
-}
-
-.profile h2{
-font-family:Orbitron;
-font-size:19px;
+.section-title{
+font-family:'Barlow Condensed';
+font-size:40px;
 margin-bottom:10px;
 }
 
-.profile p{
-color:#91b39f;
-font-size:12px;
-line-height:2;
+.subtitle{
+color:#9299a5;
+font-size:13px;
+margin-bottom:28px;
 }
 
-.terminal{
-background:#010503;
-border:1px solid #00ff9140;
-border-radius:8px;
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.stat,.challenge-card{
+background:#151922;
+border:1px solid #ffffff12;
+padding:24px;
+border-radius:14px;
+}
+
+.stat small{
+color:#9299a5;
+font-size:10px;
+letter-spacing:2px;
+}
+
+.stat h2{
+font-family:'Barlow Condensed';
+font-size:43px;
+color:#ff873d;
+margin-top:8px;
+}
+
+.game{
+background:linear-gradient(145deg,#181d27,#101319);
+border:1px solid #ffffff16;
+border-radius:18px;
+padding:25px;
+text-align:center;
+}
+
+.court{
+height:230px;
+position:relative;
+background:linear-gradient(#d77a3830,#d77a3810);
+border:2px solid #bd693d;
+border-radius:12px;
+margin:25px 0;
 overflow:hidden;
 }
 
-.terminal-top{
-padding:13px;
-background:#0c1d13;
-font-size:11px;
+.court:before{
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+border:2px solid #ffffff55;
+border-radius:50%;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
 }
 
-.terminal-content{
-padding:20px;
-min-height:190px;
-max-height:250px;
-overflow-y:auto;
-color:#b3ffce;
-font-size:13px;
-line-height:2;
-overflow-wrap:anywhere;
+.hoop{
+position:absolute;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+width:90px;
+height:65px;
 }
 
-.input-row{
-display:flex;
-gap:8px;
-padding:15px;
-border-top:1px solid #00ff9133;
+.backboard{
+position:absolute;
+width:65px;
+height:42px;
+border:4px solid white;
+right:0;
+top:0;
 }
 
-.input-row span{padding:10px 0}
+.rim{
+position:absolute;
+width:54px;
+height:9px;
+border:4px solid #ff792b;
+border-top:0;
+left:0;
+top:40px;
+border-radius:0 0 50% 50%;
+}
 
-input{
-background:transparent;
-border:none;
-outline:none;
-color:#00ff91;
-font-family:inherit;
-font-size:14px;
-width:100%;
-min-width:0;
+.ball{
+font-size:43px;
+position:absolute;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+z-index:3;
+}
+
+.ball.shoot{
+animation:shoot 1s ease-in forwards;
+}
+
+@keyframes shoot{
+0%{bottom:18px;left:50%;transform:translateX(-50%) scale(1)}
+45%{bottom:140px;left:52%;transform:translateX(-50%) scale(.8)}
+100%{bottom:160px;left:50%;transform:translateX(-50%) scale(.45)}
 }
 
 button{
-background:#00ff91;
-color:#001b0c;
-border:none;
-padding:12px 18px;
-font-family:inherit;
-font-weight:bold;
+background:#ff792b;
+color:white;
+border:0;
+padding:14px 28px;
+border-radius:7px;
+font-weight:900;
 cursor:pointer;
 transition:.2s;
 }
 
 button:hover{
-background:white;
-box-shadow:0 0 20px #00ff91;
+background:#ff9b60;
+transform:scale(1.04);
 }
 
-.command-buttons{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-margin-top:18px;
+button:disabled{opacity:.5;cursor:wait}
+
+#result{
+min-height:40px;
+margin:18px;
+color:#ffad79;
+font-weight:bold;
 }
 
-.command-buttons button{
-background:#0c2116;
-color:#00ff91;
-border:1px solid #00ff9155;
+.challenge{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
 }
 
-.command-buttons button:hover{
-background:#00ff91;
-color:#001b0c;
+.challenge-card h3{
+font-family:'Barlow Condensed';
+font-size:25px;
+margin-bottom:8px;
+color:#ff873d;
 }
 
-.scanner{
-height:180px;
-background:#010503;
-border:1px solid #00ff9140;
-border-radius:8px;
-position:relative;
-overflow:hidden;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.scanner:before{
-content:"";
-position:absolute;
-width:100%;
-height:3px;
-background:#00ff91;
-box-shadow:0 0 20px #00ff91;
-animation:scan 3s linear infinite;
-}
-
-.scanner-content{
-text-align:center;
+.challenge-card p{
+color:#a3a9b4;
 font-size:13px;
-line-height:2;
+line-height:1.7;
 }
 
-@keyframes scan{
-0%{top:0}
-100%{top:100%}
-}
-
-.challenge{text-align:center}
-
-.code{
-font-family:Orbitron;
-font-size:42px;
-letter-spacing:10px;
-margin:25px 0;
-color:white;
-text-shadow:0 0 20px #00ff91;
-}
-
-.challenge input{
-border:1px solid #00ff91;
-padding:15px;
+.special{
+background:linear-gradient(120deg,#b94d1c,#e77930);
+border-radius:18px;
+padding:35px 25px;
 text-align:center;
-margin-bottom:15px;
-width:100%;
-max-width:250px;
+margin-top:30px;
 }
 
-#gameResult{
-min-height:45px;
-margin-top:20px;
-font-size:13px;
+.special h2{
+font-family:'Barlow Condensed';
+font-size:38px;
+margin-bottom:12px;
+}
+
+.special p{
+font-size:14px;
 line-height:1.8;
 }
 
-.progress{
-height:7px;
-background:#10251a;
-border-radius:10px;
-overflow:hidden;
-margin-top:18px;
-}
-
-.progress div{
-height:100%;
-width:0%;
-background:#00ff91;
-transition:.5s;
-}
-
-.achievements{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-
-.achievement{
-background:#0c1d13;
-border:1px solid #00ff9130;
-padding:18px 10px;
-text-align:center;
-border-radius:8px;
-}
-
-.achievement .icon{font-size:28px}
-
-.achievement h3{
-font-size:11px;
-margin-top:12px;
-}
-
-.achievement p{
-font-size:10px;
-color:#729b81;
-margin-top:7px;
-}
-
-.locked{opacity:.35;filter:grayscale(1)}
-
-.secret{
-display:none;
-text-align:center;
-padding:30px 15px;
-border:1px solid #00ff91;
-background:#00ff9110;
+.special button{
 margin-top:20px;
-line-height:1.9;
+border:2px solid white;
+background:transparent;
+border-radius:30px;
 }
 
-.secret h2{
-font-family:Orbitron;
-margin-bottom:20px;
+#secret{
+display:none;
+margin-top:25px;
+line-height:1.9;
 }
 
 footer{
 text-align:center;
 padding:30px;
-color:#527e65;
+color:#747b87;
 font-size:10px;
-letter-spacing:3px;
+letter-spacing:2px;
 }
 
-@media(max-width:550px){
-header{padding:18px 5%}
-.status{font-size:9px}
-.profile{grid-template-columns:1fr;text-align:center}
-.avatar{margin:auto}
-.panel{padding:18px}
-.achievements{grid-template-columns:1fr}
-.input-row span{font-size:11px}
+@media(max-width:650px){
+.hero{flex-direction:column;text-align:center}
+.hero p{margin:auto}
+.stats{grid-template-columns:1fr}
+.challenge{grid-template-columns:1fr}
+.section{padding:45px 6%}
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="matrix"></canvas>
-
 <header>
-<div class="logo">HACKER<span>.exe</span></div>
-<div class="status">● SYSTEM ONLINE</div>
+<div class="logo">BASKET<span>LEGEND.</span></div>
+<div class="status">● PLAYER PROFILE: MATEUS</div>
 </header>
 
-<div class="container">
-
 <section class="hero">
-<div class="tag">WELCOME TO THE DIGITAL WORLD</div>
-<h1>LEANDRO<span>.SYSTEM</span></h1>
-<p>
-No todos entienden el lenguaje de las máquinas.<br>
-Algunos prefieren crear sus propios universos.<br>
-Bienvenido, desarrollador.
-</p>
-</section>
-
-<div class="line"></div>
-
-<section class="panel">
-<div class="panel-title">
-<span>USER PROFILE</span>
-<span class="green">[ VERIFIED ]</span>
-</div>
-
-<div class="profile">
-<div class="avatar">👨‍💻</div>
 <div>
-<h2>LEANDRO</h2>
+<div class="tag">THE NEXT GENERATION OF LEGENDS</div>
+<h1>MATEUS.<span>THE NEXT LEGEND.</span></h1>
 <p>
-ROLE: FUTURE PROGRAMMER<br>
-STATUS: LEARNING / CREATING<br>
-SKILL: INFINITE CURIOSITY<br>
-ACCESS: LEVEL LEGEND
+Una cancha, una pelota y miles de posibilidades.
+Las leyendas no nacen de la nada, se construyen
+con cada intento. Esta cancha es para ti.
 </p>
 </div>
+<div class="hero-ball">🏀</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">PLAYER PROFILE</h2>
+<p class="subtitle">Bienvenido a tu propio salón de la fama.</p>
+
+<div class="stats">
+<div class="stat"><small>CANASTAS</small><h2 id="points">0</h2></div>
+<div class="stat"><small>INTENTOS</small><h2 id="attempts">0</h2></div>
+<div class="stat"><small>RACHA MÁXIMA</small><h2 id="record">0</h2></div>
 </div>
 </section>
 
-<section class="panel">
-<div class="panel-title">
-<span>TERMINAL INTERACTIVE</span>
-<span class="green">LIVE</span>
+<section class="section">
+<h2 class="section-title">🏆 FREE THROW CHALLENGE</h2>
+<p class="subtitle">Mateus, llegó la hora de demostrar tu talento.</p>
+
+<div class="game">
+<h3>TIRO AL ARO</h3>
+<p style="color:#999;font-size:12px;margin-top:8px">¿Podrás convertirte en el MVP?</p>
+
+<div class="court">
+<div class="hoop">
+<div class="backboard"></div>
+<div class="rim"></div>
+</div>
+<div class="ball" id="ball">🏀</div>
 </div>
 
-<div class="terminal">
-<div class="terminal-top">● ● ● &nbsp; TERMINAL_LEANDRO</div>
-<div class="terminal-content" id="terminalOutput">
-> Initializing system...<br>
-> Loading creativity modules...<br>
-> Developer detected: LEANDRO<br>
-> Welcome to the system.
-</div>
-
-<div class="input-row">
-<span>leandro@legend:~$</span>
-<input id="command" placeholder="Escribe help..."
-onkeydown="if(event.key==='Enter')runCommand()">
-<button onclick="runCommand()">RUN</button>
-</div>
-</div>
-
-<div class="command-buttons">
-<button onclick="quick('help')">HELP</button>
-<button onclick="quick('about')">ABOUT</button>
-<button onclick="quick('skills')">SKILLS</button>
-<button onclick="quick('joke')">JOKE</button>
-<button onclick="quick('secret')">SECRET</button>
-<button onclick="quick('clear')">CLEAR</button>
+<button id="shootBtn" onclick="shoot()">LANZAR PELOTA 🏀</button>
+<div id="result">Esperando al próximo MVP...</div>
+<p style="color:#777;font-size:11px">Cada canasta vale 2 puntos.</p>
 </div>
 </section>
 
-<section class="panel">
-<div class="panel-title">
-<span>DIGITAL SCANNER</span>
-<span class="green">ACTIVE</span>
+<section class="section">
+<h2 class="section-title">MINDSET OF A CHAMPION</h2>
+<p class="subtitle">Cuatro reglas de todo gran jugador.</p>
+
+<div class="challenge">
+<div class="challenge-card">
+<h3>01. DISCIPLINA</h3>
+<p>El talento te abre puertas, pero la disciplina te mantiene dentro.</p>
 </div>
-
-<div class="scanner">
-<div class="scanner-content">
-[ SCANNING USER ]<br>
-IDENTITY: LEANDRO<br>
-CREATIVITY: DETECTED<br>
-POTENTIAL: UNLIMITED
+<div class="challenge-card">
+<h3>02. RESILIENCIA</h3>
+<p>No importa cuántos tiros falles. Lo importante es volver a intentarlo.</p>
 </div>
+<div class="challenge-card">
+<h3>03. CONFIANZA</h3>
+<p>Juega con cabeza, corazón y confianza en lo que puedes lograr.</p>
 </div>
-</section>
-
-<section class="panel challenge">
-<div class="panel-title">
-<span>ENCRYPTION CHALLENGE</span>
-<span class="green">LEVEL 01</span>
-</div>
-
-<h2>DESCIFRA EL CÓDIGO</h2>
-<p style="color:#91b39f;margin-top:12px">
-Encuentra el número secreto entre 1 y 9.
-</p>
-
-<div class="code" id="code">0X??</div>
-
-<input id="answer" type="number" min="1" max="9"
-placeholder="Introduce el código">
-
-<br>
-<button id="decryptBtn" onclick="checkCode()">DECRYPT 🔓</button>
-
-<div class="progress"><div id="progress"></div></div>
-<div id="gameResult">Esperando autorización...</div>
-</section>
-
-<section class="panel">
-<div class="panel-title">
-<span>ACHIEVEMENTS</span>
-<span class="green">UNLOCKABLE</span>
-</div>
-
-<div class="achievements">
-<div class="achievement" id="badge1">
-<div class="icon">🔍</div>
-<h3>EXPLORER</h3>
-<p>Descubre la terminal.</p>
-</div>
-
-<div class="achievement locked" id="badge2">
-<div class="icon">🧠</div>
-<h3>CODE MASTER</h3>
-<p>Resuelve el desafío.</p>
-</div>
-
-<div class="achievement locked" id="badge3">
-<div class="icon">🏆</div>
-<h3>LEGEND</h3>
-<p>Desbloquea el mensaje.</p>
+<div class="challenge-card">
+<h3>04. VICTORIA</h3>
+<p>La verdadera victoria también está en disfrutar el camino.</p>
 </div>
 </div>
-</section>
 
-<section class="panel">
-<div class="panel-title">
-<span>SYSTEM MESSAGE</span>
-<span class="green">IMPORTANT</span>
-</div>
+<div class="special">
+<h2>🎁 SPECIAL MESSAGE</h2>
+<p>Mateus, hay algo que quiero que desbloquees.</p>
+<button onclick="unlock()">DESBLOQUEAR SORPRESA</button>
 
-<p style="color:#baffd1;line-height:2">
-> No necesitas saberlo todo para empezar.<br>
-> Cada error es una oportunidad de aprender.<br>
-> Cada proyecto es una nueva posibilidad.<br>
-> Tu imaginación es tu mejor herramienta.
-</p>
-</section>
-
-<div class="secret" id="secret">
-<h2>🎉 ACCESS UNLOCKED</h2>
+<div id="secret">
+<h2>🏆 MATEUS, MVP!</h2>
 <p>
-¡LO LOGRASTE, LEANDRO!
+No importa cuántas veces falles un tiro,
+siempre tendrás otra oportunidad de encestar.
 <br><br>
-Detrás de esta pantalla hay algo más que código:
-un pequeño regalo hecho para alguien que tiene
-la curiosidad y creatividad necesarias para
-construir cosas increíbles.
+Nunca dejes de perseguir tus sueños,
+disfrutar cada partido y demostrar de qué estás hecho.
 <br><br>
-Nunca dejes de aprender, experimentar
-y perseguir tus ideas.
+¡Que esta cancha sea solo el comienzo!
 <br><br>
-<strong>KEEP CODING. KEEP CREATING. 💚</strong>
-<br><br>
-WITH FRIENDSHIP.
+WITH RESPECT AND FRIENDSHIP. 🏀
 </p>
 </div>
-
 </div>
+</section>
 
 <footer>
-LEANDRO.exe · CREATED WITH CODE & FRIENDSHIP · 2026
+CREATED WITH CODE & FRIENDSHIP · 2026
+<br><br>
+A LITTLE GIFT FOR MATEUS.
 </footer>
 
 <script>
+let points=0,attempts=0,streak=0,record=0,busy=false;
 
-// MATRIX BACKGROUND
-const canvas=document.getElementById("matrix");
-const ctx=canvas.getContext("2d");
+function shoot(){
+if(busy)return;
 
-let drops=[];
-let chars="01アイウエオカキクケコ";
-
-function resize(){
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
-drops=Array(Math.ceil(canvas.width/14)).fill(1);
-}
-
-resize();
-window.addEventListener("resize",resize);
-
-function draw(){
-ctx.fillStyle="rgba(3,8,6,0.09)";
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.fillStyle="#00ff91";
-ctx.font="14px monospace";
-
-drops.forEach((y,i)=>{
-let char=chars[Math.floor(Math.random()*chars.length)];
-ctx.fillText(char,i*14,y*14);
-
-if(y*14>canvas.height&&Math.random()>.975)
-drops[i]=0;
-
-drops[i]++;
-});
-}
-
-setInterval(draw,45);
-
-// TERMINAL
-const output=document.getElementById("terminalOutput");
-
-function quick(command){
-document.getElementById("command").value=command;
-runCommand();
-}
-
-function runCommand(){
-
-let input=document.getElementById("command");
-let cmd=input.value.trim().toLowerCase();
-
-if(!cmd)return;
-
-let commands={
-help:"> COMMANDS: help / about / skills / joke / secret / clear",
-about:"> USER: LEANDRO<br>> A creative mind in development.",
-skills:"> LOGIC: 100%<br>> CREATIVITY: UNLIMITED<br>> CURIOSITY: MAXIMUM",
-joke:"> Why do programmers prefer dark mode?<br>> Because light attracts bugs. 😂",
-secret:"> SECRET MESSAGE: LEANDRO IS A LEGEND. 💚",
-clear:""
-};
-
-let response=commands[cmd];
-
-if(response===undefined){
-response="> Command not found. Type help.";
-}
-
-if(cmd==="clear"){
-output.innerHTML="> Terminal cleaned. System ready.";
-}else{
-output.innerHTML+="<br><br>leandro@legend:~$ "+cmd+"<br>"+response;
-}
-
-output.scrollTop=output.scrollHeight;
-input.value="";
-
-document.getElementById("badge1").classList.remove("locked");
-}
-
-// ENCRYPTION GAME
-let secretNumber=Math.floor(Math.random()*9)+1;
-let attempts=0;
-let unlocked=false;
-
-function checkCode(){
-
-if(unlocked)return;
-
-let input=document.getElementById("answer");
-let value=input.value;
-let result=document.getElementById("gameResult");
-
-if(value===""||Number(value)<1||Number(value)>9){
-result.textContent="> Introduce un número válido entre 1 y 9.";
-return;
-}
-
+busy=true;
 attempts++;
 
-if(Number(value)===secretNumber){
+let ball=document.getElementById("ball");
+let btn=document.getElementById("shootBtn");
 
-unlocked=true;
+btn.disabled=true;
+ball.classList.remove("shoot");
+void ball.offsetWidth;
+ball.classList.add("shoot");
 
-document.getElementById("code").textContent="0X0"+secretNumber;
-document.getElementById("progress").style.width="100%";
-document.getElementById("badge2").classList.remove("locked");
-document.getElementById("badge3").classList.remove("locked");
+let scored=Math.random()<0.65;
 
-result.innerHTML="> ACCESS GRANTED ✓<br>> CHALLENGE COMPLETED.";
-
-document.getElementById("secret").style.display="block";
-document.getElementById("decryptBtn").disabled=true;
-
+setTimeout(()=>{
+if(scored){
+points+=2;
+streak++;
+record=Math.max(record,streak);
+document.getElementById("result").textContent="🔥 ¡CANASTA! +2 PUNTOS";
 }else{
-
-document.getElementById("progress").style.width=
-Math.min(attempts*15,90)+"%";
-
-result.textContent=Number(value)<secretNumber
-?"> El código es MAYOR. Inténtalo otra vez."
-:"> El código es MENOR. Inténtalo otra vez.";
-
-if(attempts>=3){
-result.innerHTML+="<br>> Pista: está entre 1 y 9.";
+streak=0;
+document.getElementById("result").textContent="😅 ¡CASI! SIGUE INTENTÁNDOLO.";
 }
 
+document.getElementById("points").textContent=points;
+document.getElementById("attempts").textContent=attempts;
+document.getElementById("record").textContent=record;
+
+ball.classList.remove("shoot");
+btn.disabled=false;
+busy=false;
+},1000);
 }
 
-input.value="";
+function unlock(){
+document.getElementById("secret").style.display="block";
+document.querySelector(".special button").textContent="SORPRESA DESBLOQUEADA ✓";
 }
-
 </script>
 
 </body>
